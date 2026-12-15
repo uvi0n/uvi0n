@@ -5,7 +5,6 @@ import json
 import os
 import re
 import time
-import snake
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -200,7 +199,7 @@ def breakdown(items):
     return "\n".join(rows)
 
 
-def render(data, calendar_svg):
+def render(data):
     items = ranked(data)
     assets = {}
 
@@ -220,7 +219,6 @@ def render(data, calendar_svg):
     builds = sum(p["downloads"] for p in items)
     caption = f"Опубликовано релизов — {releases}. Скачиваний сборок — {builds}. Один пиксель на каждый из последних 93 релизов."
     stats = image("releases", grid(items), caption, "100%")
-    activity = image("snake", calendar_svg, "Змейка на календаре активности uvi0n за год", "100%")
     readme = f'''<a href="https://t.me/uvi0n"><img src="assets/night.svg" width="100%" alt="uvi0n — приложения для Windows и macOS · Telegram @uvi0n"></a>
 
 <img src="assets/stack.svg" width="100%" alt="C#, .NET, WPF, Rust, Python, XAML, Git">
@@ -234,21 +232,13 @@ def render(data, calendar_svg):
 {stats}
 
 {breakdown(items)}
-
-{activity}
 '''
     return readme, assets
 
 
 if __name__ == "__main__":
     data = projects()
-    try:
-        calendar_svg = snake.render(snake.calendar(OWNER))
-    except Exception as error:
-        # Keep updating downloads if the GraphQL API has a temporary outage.
-        print("::warning::Using previous contribution calendar:", type(error).__name__)
-        calendar_svg = Path("assets/snake.svg").read_text(encoding="utf-8")
-    readme, assets = render(data, calendar_svg)
+    readme, assets = render(data)
     for p in ranked(data)[:3]:
         print(p["name"], p["downloads"], len(p["dates"]))
     for name, svg in assets.items():
