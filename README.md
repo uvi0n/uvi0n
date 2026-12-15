@@ -40,4 +40,4 @@
 
 </details>
 
-<img src="assets/snake.svg?v=0f9ee537590c" alt="Змейка на календаре активности uvi0n за год" width="100%">
+<img src="assets/snake.svg?v=ee9e478bc89f" alt="Змейка на календаре активности uvi0n за год" width="100%">
