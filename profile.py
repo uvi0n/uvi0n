@@ -5,6 +5,7 @@ import json
 import os
 import re
 import time
+import snake
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -45,6 +46,31 @@ def pages(path):
     raise ValueError("Pagination limit reached")
 
 
+def classify(name):
+    """Classify by artifact, not by who initiated the download."""
+    name = name.lower()
+    if not name.endswith(BUILDS) or re.search(r"(?:^|[._-])(?:src|source|symbols|debug)(?:[._-]|$)", name):
+        return "other"
+    if re.search(r"(?:^|[._-])(?:update|updater|autoupdate)(?:[._-]|$)", name):
+        return "update"
+    return "app"
+
+
+def totals(releases):
+    counts = Counter()
+    files = Counter()
+    seen = set()
+    for release in releases:
+        for a in release["assets"]:
+            if a["state"] != "uploaded" or a["id"] in seen:
+                continue
+            seen.add(a["id"])
+            name, n = a["name"], a["download_count"]
+            counts[classify(name)] += n
+            files[name] += n
+    return dict(downloads=counts["app"], updates=counts["update"], other=counts["other"], files=files)
+
+
 def projects():
     result = []
     for repo in pages(f"users/{OWNER}/repos"):
@@ -59,11 +85,7 @@ def projects():
         for r in pages(f"repos/{OWNER}/{name}/releases"):
             if not r["draft"] and r["published_at"]:
                 releases[r["id"]] = r
-        downloads = sum(
-            a["download_count"] for r in releases.values() for a in r["assets"]
-            if a["state"] == "uploaded" and a["name"].lower().endswith(BUILDS)
-        )
-        result.append(dict(name=name, stars=repo["stargazers_count"], downloads=downloads,
+        result.append(dict(name=name, stars=repo["stargazers_count"], **totals(releases.values()),
                            dates=[r["published_at"] for r in releases.values()]))
     if not result:
         raise ValueError("No public projects found, retaining previous profile")
@@ -113,6 +135,7 @@ def grid(items):
     events = sorted((date, p["name"]) for p in items for date in p["dates"])
     count = len(events)
     total = sum(p["downloads"] for p in items)
+    updates = sum(p["updates"] for p in items)
     recent = events[-93:]
     by_name = Counter(name for _, name in recent)
     colors = {p["name"]: PALETTE.get(p["name"].lower(), ["#83c8ff", "#ad98ff", "#6ae7c3"][i])
@@ -127,8 +150,9 @@ def grid(items):
          '<path d="M142 32V128M382 32V128" stroke="#2a3749"/>',
          label(25, 77, count, 40 if count < 10000 else 29),
          label(25, 110, plural(count, ("релиз", "релиза", "релизов")), 19, "#aabbd2", 400),
-         label(171, 77, f"{total:,}".replace(",", " "), 40 if total < 1000000 else 31),
-         label(171, 110, plural(total, ("скачивание", "скачивания", "скачиваний")) + " сборок", 18, "#aabbd2", 400)]
+         label(171, 62, f"{total:,}".replace(",", " "), 40 if total < 1000000 else 31),
+         label(171, 94, plural(total, ("скачивание", "скачивания", "скачиваний")) + " сборок", 18, "#aabbd2", 400),
+         label(171, 126, f"Обновления · {updates}", 16, "#86d9f9", 500)]
     title = "Релизы по проектам" if count <= 93 else "Последние 93 релиза"
     g.append(label(420, 32, title, 17, "#dfebfe"))
     if recent:
@@ -158,7 +182,25 @@ def grid(items):
     return "\n".join(g) + "\n</svg>\n"
 
 
-def render(data):
+def breakdown(items):
+    labels = {"app": "Сборка", "update": "Обновление", "other": "Прочее"}
+    rows = ["<details>", "<summary>Скачивания по файлам</summary>", "",
+            "Счётчики GitHub Releases по всем опубликованным версиям. Повторные и автоматические загрузки тоже учитываются.",
+            "В рейтинг входят только сборки приложений. Файлы обновлений, подписи, исходники и видео показаны отдельно.",
+            "", "| Проект | Файл | Тип | Скачивания |", "|:--|:--|:--|--:|"]
+    for p in items:
+        name = p["name"]
+        url = f"https://github.com/{OWNER}/{name}/releases"
+        for filename, n in sorted(p["files"].items(), key=lambda pair: (-pair[1], pair[0])):
+            safe = re.sub(r"[^a-zA-Z0-9._+() -]", "_", filename)
+            rows.append(f"| [{name}]({url}) | `{safe}` | {labels[classify(filename)]} | {n} |")
+    for key, title in [("downloads", "Сборки"), ("updates", "Обновления"), ("other", "Прочее")]:
+        rows.append(f"| **{title}** | | | **{sum(p[key] for p in items)}** |")
+    rows.extend(["", "</details>"])
+    return "\n".join(rows)
+
+
+def render(data, calendar_svg):
     items = ranked(data)
     assets = {}
 
@@ -178,6 +220,7 @@ def render(data):
     builds = sum(p["downloads"] for p in items)
     caption = f"Опубликовано релизов — {releases}. Скачиваний сборок — {builds}. Один пиксель на каждый из последних 93 релизов."
     stats = image("releases", grid(items), caption, "100%")
+    activity = image("snake", calendar_svg, "Змейка на календаре активности uvi0n за год", "100%")
     readme = f'''<a href="https://t.me/uvi0n"><img src="assets/night.svg" width="100%" alt="uvi0n — приложения для Windows и macOS · Telegram @uvi0n"></a>
 
 <img src="assets/stack.svg" width="100%" alt="C#, .NET, WPF, Rust, Python, XAML, Git">
@@ -189,13 +232,23 @@ def render(data):
 </p>
 
 {stats}
+
+{breakdown(items)}
+
+{activity}
 '''
     return readme, assets
 
 
 if __name__ == "__main__":
     data = projects()
-    readme, assets = render(data)
+    try:
+        calendar_svg = snake.render(snake.calendar(OWNER))
+    except Exception as error:
+        # Keep updating downloads if the GraphQL API has a temporary outage.
+        print("::warning::Using previous contribution calendar:", type(error).__name__)
+        calendar_svg = Path("assets/snake.svg").read_text(encoding="utf-8")
+    readme, assets = render(data, calendar_svg)
     for p in ranked(data)[:3]:
         print(p["name"], p["downloads"], len(p["dates"]))
     for name, svg in assets.items():
