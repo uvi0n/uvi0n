@@ -27,15 +27,15 @@
 | [Hub](https://github.com/uvi0n/Hub/releases) | `hub-update.sig` | Прочее | 36 |
 | [Hub](https://github.com/uvi0n/Hub/releases) | `Hub-macOS-universal.zip` | Сборка | 2 |
 | [One](https://github.com/uvi0n/One/releases) | `One-2.4.1-setup.exe` | Сборка | 6 |
-| [One](https://github.com/uvi0n/One/releases) | `One.mp4` | Прочее | 3 |
+| [One](https://github.com/uvi0n/One/releases) | `One.mp4` | Прочее | 4 |
 | [One](https://github.com/uvi0n/One/releases) | `One-2.4.6-setup.exe` | Сборка | 2 |
 | [One](https://github.com/uvi0n/One/releases) | `One-2.4.7-setup.exe` | Сборка | 2 |
+| [One](https://github.com/uvi0n/One/releases) | `One-Extended.mp4` | Прочее | 2 |
 | [One](https://github.com/uvi0n/One/releases) | `BatteryHub-v1.1.4-source.tar.gz` | Прочее | 1 |
-| [One](https://github.com/uvi0n/One/releases) | `One-Extended.mp4` | Прочее | 1 |
 | [One](https://github.com/uvi0n/One/releases) | `headsetcontrol-4.3.0.tar.gz` | Прочее | 1 |
 | [One](https://github.com/uvi0n/One/releases) | `hidapi-0.15.0.tar.gz` | Прочее | 1 |
 | **Сборки** | | | **305** |
 | **Обновления** | | | **39** |
-| **Прочее** | | | **80** |
+| **Прочее** | | | **82** |
 
 </details>
