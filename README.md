@@ -8,7 +8,7 @@
 <a href="https://github.com/uvi0n/Slot"><img src="assets/project-1.svg?v=77f0f86e3cc1" alt="Slot · загрузки сборок — 255 · звёзды — 0" width="32%"></a>&nbsp;<a href="https://github.com/uvi0n/Hub"><img src="assets/project-2.svg?v=5d7345778931" alt="Hub · загрузки сборок — 40 · звёзды — 0" width="32%"></a>&nbsp;<a href="https://github.com/uvi0n/One"><img src="assets/project-3.svg?v=470154affd0a" alt="One · загрузки сборок — 10 · звёзды — 0" width="32%"></a>
 </p>
 
-<img src="assets/releases.svg?v=3855a6bc3356" alt="Опубликовано релизов — 97. Скачиваний сборок — 308. Один пиксель на каждый из последних 93 релизов." width="100%">
+<img src="assets/releases.svg?v=1319e25f076d" alt="Опубликовано релизов — 98. Скачиваний сборок — 313. Один пиксель на каждый из последних 93 релизов." width="100%">
 
 <details>
 <summary>Скачивания по файлам</summary>
@@ -34,13 +34,14 @@
 | [One](https://github.com/uvi0n/One/releases) | `BatteryHub-v1.1.4-source.tar.gz` | Прочее | 1 |
 | [One](https://github.com/uvi0n/One/releases) | `headsetcontrol-4.3.0.tar.gz` | Прочее | 1 |
 | [One](https://github.com/uvi0n/One/releases) | `hidapi-0.15.0.tar.gz` | Прочее | 1 |
+| [Unmute](https://github.com/uvi0n/Unmute/releases) | `Unmute-Setup.exe` | Сборка | 4 |
+| [Unmute](https://github.com/uvi0n/Unmute/releases) | `SHA256SUMS.txt` | Прочее | 2 |
+| [Unmute](https://github.com/uvi0n/Unmute/releases) | `Unmute.exe` | Сборка | 2 |
 | [Unmute](https://github.com/uvi0n/Unmute/releases) | `LyraAudio-v0.1.0-preview.1-win-x64.zip` | Сборка | 1 |
-| [Unmute](https://github.com/uvi0n/Unmute/releases) | `SHA256SUMS.txt` | Прочее | 1 |
 | [Unmute](https://github.com/uvi0n/Unmute/releases) | `Unmute-v2.4.1-source.zip` | Прочее | 1 |
 | [Unmute](https://github.com/uvi0n/Unmute/releases) | `Unmute-v2.4.1-windows-x64.zip` | Сборка | 1 |
-| [Unmute](https://github.com/uvi0n/Unmute/releases) | `Unmute.exe` | Сборка | 1 |
-| **Сборки** | | | **308** |
+| **Сборки** | | | **313** |
 | **Обновления** | | | **39** |
-| **Прочее** | | | **84** |
+| **Прочее** | | | **85** |
 
 </details>
