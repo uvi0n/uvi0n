@@ -5,10 +5,10 @@
 ## Популярные проекты
 
 <p align="center">
-<a href="https://github.com/uvi0n/Slot"><img src="assets/project-1.svg?v=77f0f86e3cc1" alt="Slot · загрузки сборок — 255 · звёзды — 0" width="32%"></a>&nbsp;<a href="https://github.com/uvi0n/Hub"><img src="assets/project-2.svg?v=5d7345778931" alt="Hub · загрузки сборок — 40 · звёзды — 0" width="32%"></a>&nbsp;<a href="https://github.com/uvi0n/Unmute"><img src="assets/project-3.svg?v=94b9f28706d4" alt="Unmute · загрузки сборок — 25 · звёзды — 0" width="32%"></a>
+<a href="https://github.com/uvi0n/Slot"><img src="assets/project-1.svg?v=77f0f86e3cc1" alt="Slot · загрузки сборок — 255 · звёзды — 0" width="32%"></a>&nbsp;<a href="https://github.com/uvi0n/Hub"><img src="assets/project-2.svg?v=5d7345778931" alt="Hub · загрузки сборок — 40 · звёзды — 0" width="32%"></a>&nbsp;<a href="https://github.com/uvi0n/Unmute"><img src="assets/project-3.svg?v=885ee8846059" alt="Unmute · загрузки сборок — 35 · звёзды — 0" width="32%"></a>
 </p>
 
-<img src="assets/releases.svg?v=64a4acfc4f97" alt="Опубликовано релизов — 103. Скачиваний сборок — 330. Один пиксель на каждый из последних 93 релизов." width="100%">
+<img src="assets/releases.svg?v=594c6d17b7a5" alt="Опубликовано релизов — 105. Скачиваний сборок — 340. Один пиксель на каждый из последних 93 релизов." width="100%">
 
 <details>
 <summary>Скачивания по файлам</summary>
@@ -26,9 +26,10 @@
 | [Hub](https://github.com/uvi0n/Hub/releases) | `hub-update.txt` | Прочее | 37 |
 | [Hub](https://github.com/uvi0n/Hub/releases) | `hub-update.sig` | Прочее | 36 |
 | [Hub](https://github.com/uvi0n/Hub/releases) | `Hub-macOS-universal.zip` | Сборка | 2 |
-| [Unmute](https://github.com/uvi0n/Unmute/releases) | `Unmute-Setup.exe` | Сборка | 11 |
-| [Unmute](https://github.com/uvi0n/Unmute/releases) | `Unmute.exe` | Сборка | 11 |
-| [Unmute](https://github.com/uvi0n/Unmute/releases) | `SHA256SUMS.txt` | Прочее | 10 |
+| [Unmute](https://github.com/uvi0n/Unmute/releases) | `Unmute-Setup.exe` | Сборка | 14 |
+| [Unmute](https://github.com/uvi0n/Unmute/releases) | `SHA256SUMS.txt` | Прочее | 13 |
+| [Unmute](https://github.com/uvi0n/Unmute/releases) | `Unmute.exe` | Сборка | 13 |
+| [Unmute](https://github.com/uvi0n/Unmute/releases) | `Unmute-Web-Yandex-0.1.2.zip` | Сборка | 5 |
 | [Unmute](https://github.com/uvi0n/Unmute/releases) | `LyraAudio-v0.1.0-preview.1-win-x64.zip` | Сборка | 1 |
 | [Unmute](https://github.com/uvi0n/Unmute/releases) | `Unmute-Horizontal-RU.mp4` | Прочее | 1 |
 | [Unmute](https://github.com/uvi0n/Unmute/releases) | `Unmute-Horizontal-RU.srt` | Прочее | 1 |
@@ -43,8 +44,8 @@
 | [One](https://github.com/uvi0n/One/releases) | `BatteryHub-v1.1.4-source.tar.gz` | Прочее | 1 |
 | [One](https://github.com/uvi0n/One/releases) | `headsetcontrol-4.3.0.tar.gz` | Прочее | 1 |
 | [One](https://github.com/uvi0n/One/releases) | `hidapi-0.15.0.tar.gz` | Прочее | 1 |
-| **Сборки** | | | **330** |
+| **Сборки** | | | **340** |
 | **Обновления** | | | **39** |
-| **Прочее** | | | **95** |
+| **Прочее** | | | **98** |
 
 </details>
