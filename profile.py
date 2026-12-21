@@ -114,8 +114,9 @@ def plural(n, forms):
 def card(p):
     name = p["name"]
     # A new repository can enter the top three without a custom illustration.
-    if name.lower() in PALETTE:
-        base = Path("art", name.lower() + ".svg").read_text(encoding="utf-8").split("</svg>")[0]
+    artwork = Path("art", name.lower() + ".svg")
+    if artwork.is_file():
+        base = artwork.read_text(encoding="utf-8").split("</svg>")[0]
     else:
         base = ('<svg xmlns="http://www.w3.org/2000/svg" width="334" height="267" viewBox="0 0 334 267">'
                 '<rect x="1" y="1" width="332" height="265" rx="19" fill="#121923" stroke="#2a3545"/>'
@@ -199,6 +200,29 @@ def breakdown(items):
     return "\n".join(rows)
 
 
+def guide(items):
+    """Keep the project directory independent of the download ranking."""
+    descriptions = {
+        "One": "музыка, быстрые действия и виджеты в верхней части экрана Windows",
+        "Slot": "часы, погода, заметки и музыкальные виджеты на рабочем столе",
+        "Unmute": "полные версии песен в Яндекс Музыке и Spotify",
+        "Hub": "поиск приложений, установка и откат версий в Windows",
+    }
+    public = {p["name"]: p for p in items}
+    lines = []
+    for name, description in descriptions.items():
+        if name not in public:
+            continue
+        url = f"https://github.com/{OWNER}/{name}"
+        line = f"- **[{name}]({url})** — {description}."
+        if public[name]["dates"]:
+            line += f" [Релизы {name}]({url}/releases)"
+        lines.append(line)
+    if not lines:
+        return ""
+    return "## Выбрать приложение\n\n" + "\n".join(lines) + "\n\n"
+
+
 def render(data):
     items = ranked(data)
     assets = {}
@@ -223,7 +247,7 @@ def render(data):
 
 <img src="assets/stack.svg" width="100%" alt="C#, .NET, WPF, Rust, Python, XAML, Git">
 
-## Популярные проекты
+{guide(items)}## Популярные проекты
 
 <p align="center">
 {"&nbsp;".join(links)}

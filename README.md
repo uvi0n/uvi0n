@@ -2,10 +2,17 @@
 
 <img src="assets/stack.svg" width="100%" alt="C#, .NET, WPF, Rust, Python, XAML, Git">
 
+## Выбрать приложение
+
+- **[One](https://github.com/uvi0n/One)** — музыка, быстрые действия и виджеты в верхней части экрана Windows. [Релизы One](https://github.com/uvi0n/One/releases)
+- **[Slot](https://github.com/uvi0n/Slot)** — часы, погода, заметки и музыкальные виджеты на рабочем столе. [Релизы Slot](https://github.com/uvi0n/Slot/releases)
+- **[Unmute](https://github.com/uvi0n/Unmute)** — полные версии песен в Яндекс Музыке и Spotify. [Релизы Unmute](https://github.com/uvi0n/Unmute/releases)
+- **[Hub](https://github.com/uvi0n/Hub)** — поиск приложений, установка и откат версий в Windows. [Релизы Hub](https://github.com/uvi0n/Hub/releases)
+
 ## Популярные проекты
 
 <p align="center">
-<a href="https://github.com/uvi0n/Slot"><img src="assets/project-1.svg?v=4d785590c96a" alt="Slot · загрузки сборок — 256 · звёзды — 0" width="32%"></a>&nbsp;<a href="https://github.com/uvi0n/Hub"><img src="assets/project-2.svg?v=5d7345778931" alt="Hub · загрузки сборок — 40 · звёзды — 0" width="32%"></a>&nbsp;<a href="https://github.com/uvi0n/Unmute"><img src="assets/project-3.svg?v=62ecc687be0b" alt="Unmute · загрузки сборок — 36 · звёзды — 0" width="32%"></a>
+<a href="https://github.com/uvi0n/Slot"><img src="assets/project-1.svg?v=4d785590c96a" alt="Slot · загрузки сборок — 256 · звёзды — 0" width="32%"></a>&nbsp;<a href="https://github.com/uvi0n/Hub"><img src="assets/project-2.svg?v=5d7345778931" alt="Hub · загрузки сборок — 40 · звёзды — 0" width="32%"></a>&nbsp;<a href="https://github.com/uvi0n/Unmute"><img src="assets/project-3.svg?v=02b4e0c49267" alt="Unmute · загрузки сборок — 36 · звёзды — 0" width="32%"></a>
 </p>
 
 <img src="assets/releases.svg?v=f5c502d9026d" alt="Опубликовано релизов — 105. Скачиваний сборок — 342. Один пиксель на каждый из последних 93 релизов." width="100%">
